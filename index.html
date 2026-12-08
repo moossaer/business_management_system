@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Products</title>
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+        <link href="icons/font/bootstrap-icons.css" rel="stylesheet">
+        <style>
+            .ass {
+    background-color: #0b1f3a;
+    color: #ffffff;
+    min-height: auto;
+}
+@media (min-width: 992px) {
+    .ass {
+        min-height: 100vh;
+    }
+}
+.a {
+    position: relative;
+    text-decoration: none;
+    color: #333;
+}
+.a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: -5px;
+    left: 0;
+    background-color: #0d6efd;
+    opacity: 0;
+    transition: width 0.4s ease, opacity 0.4s ease;
+}
+.a:hover::after {
+    width: 100%;
+    opacity: 1;
+}
+        </style>
+</head>
+<body class="bg-light">
+<div class="container-fluid">
+    <div class="row bg-dark py-2 border-bottom">
+        <div class="d-flex justify-content-between align-items-between">
+            <h5><a class="navbar-brand fw-bold text-white" href="#" href="#">Business Management System</a></h5>
+            <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#logout">
+            <i class="bi bi-door-open"></i> Logout</button>
+        </div>
+    </div>
+    
+                <!-- LOGOUT MODAL -->
+    <div class="modal fade" id="logout">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <h4 class="modal-title text-center lead">LOGOUT</h4>
+                    <p class="mt-3 p-4 alert alert-danger ps-2">Are you sure you want to <b>Logout ?</b></p>
+                    <div class="text-center mt-3">
+                        <a href="<?= $business_url; ?>logout.php"class="btn btn-danger btn-sm col-sm-6" name="login">Yes</a>
+                        <button type="button" class="btn btn-warning btn-sm col-sm-3"
+                        data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="ass col-md-2">
+            <nav class="navbar navbar-expand-md d-flex flex-column">
+                <!-- LOGO AND HAMBURGER -->
+                <div class="d-flex align-items-center justify-content-between w-100 px-3">
+                    <a href="#" class="navbar-brand">
+                        <img src="capture.PNG" class="rounded-circle" style="height: 50px; width: 50px;" alt="">
+                        <!-- PPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPP -->
+                            <!-- <h4 class="fw-bold ms-2 mb-0 text-white"><?= ucwords($_SESSION['fullname']); ?></h4>
+                            <?php include('../username_badge.php'); ?> -->
+                        <!-- PPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPP -->
+                    </a>
+                    <button class="navbar-toggler d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+                        <span class=""><i class="bi bi-list fs-3  text-white"></i></span>
+                    </button>
+                </div>
+                
+                <div class="collapse navbar-collapse d-md-flex w-100" id="collapsibleNavbar">
+                    <ul class="navbar-nav flex-column w-100 px-3"><hr class="text-white">
+                        <li class="nav-item mb-2"><a href="<?= $business_url; ?>dashboard.php" class="nav-link text-white a"><i class="bi bi-grid me-2"></i>
+                            Dashboard</a></li>
+                        <li class="nav-item mb-2"><a href="<?= $business_url; ?>products/dashboard.php" class="nav-link text-white a"><i class="bi bi-bag-check me-2"></i>
+                            Manage Products</a></li>
+                        <li class="nav-item mb-2"><a href="<?= $business_url; ?>sales/dashboard.php" class="nav-link text-white a"><i class="bi bi-cart-dash me-2"></i>
+                            Manage Sales</a></li>
+                        <li class="nav-item mb-2"><a href="<?= $business_url; ?>expenses/dashboard.php" class="nav-link text-white a"><i class="bi bi-subtract me-2"></i>
+                            Expenses</a></li>
+                        <li class="nav-item mb-2"><a href="<?= $business_url; ?>reports/daily_sales.php" class="nav-link text-white a"><i class="bi bi-arrow-repeat me-2"></i>
+                            Track Reports</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+
+        <div class="col-md-10">
+            <header class="border-bottom d-flex align-items-center justify-content-between gap-3 px-4 py-3 bg-white">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="text-secondary small"><i class='bi bi-house-fill me-1'></i> Dashboard</div>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="small"><i class="bi bi-calendar3 me-1"></i><span id="today"></span></span>
+                    
+                    <div class="dropdown">
+                        <button class="btn btn-light border position-relative" type="button" data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                                aria-label="Notifications">
+                            <i class="bi bi-bell"></i>
+                            <span id="notificationCount"
+                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0
+                            </span>
+                        </button>
+            
+                        <div class="dropdown-menu dropdown-menu-end p-0 shadow" style="width: 320px; max-height: 400px; overflow-y: auto;">
+                            <div class="p-3 border-bottom">
+                                <h6 class="mb-0">Notifications</h6>
+                                <small class="text-muted">Low stock alerts</small>
+                            </div>
+            
+                            <div id="notificationList" class="p-2">
+                                <div class="text-center text-muted py-3">Loading notifications...</div>
+                            </div>
+                        </div>
+                    </div>
+            
+                </div>
+            </header>
+            
+            <script>
+                const $ = id => document.getElementById(id);
+                const now = new Date();
+                // const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0,16);
+                $('today').textContent = now.toLocaleDateString('en-NG', {day:'numeric',month:'short',year:'numeric'});
+            
+            </script>
+
+                <h2 class="text-center fw-bold mt-3 mb-3">Dashboard</h2>
+                <div class="row justify-content-center g-4">
+                    <!-- Products -->
+                    <div class="col-md-4">
+                        <div class="card shadow-sm border-1">
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold">Products</h5>
+                                <p class="card-text">Add, View & Edit Products.</p>
+                                <a href="products/dashboard.php" class="btn btn-primary w-100"><i class="bi bi-bag-check"></i> Products</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sales -->
+                    <div class="col-md-4">
+                        <div class="card shadow-sm border-1">
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold">Sales</h5>
+                                <p class="card-text">Manage Sales</p>
+                                <a href="sales/dashboard.php" class="btn btn-success w-100"><i class="bi bi-cart-dash"></i> Sales</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expenses -->
+                    <div class="col-md-4">
+                        <div class="card shadow-sm border-1">
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold">Expenses</h5>
+                                <p class="card-text">Manage Expenses</p>
+                                <a href="expenses/dashboard.php" class="btn btn-secondary w-100"><i class="bi bi-subtract"></i> Expenses</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reports -->
+                    <div class="col-md-4">
+                        <div class="card shadow-sm border-1">
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold">Reports</h5>
+                                <p class="card-text">Keep track of daily reports</p>
+                                <a href="reports/daily_sales.php" class="btn btn-warning w-100"><i class="bi bi-arrow-repeat"></i> Reports</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Logout -->
+                    <div class="col-md-4">
+                        <div class="card shadow-sm border-1">
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold">Logout</h5>
+                                <p class="card-text">Exit your session safely.</p>
+                                <a href="logout.php" class="btn btn-danger w-100"><i class="bi bi-door-closed"></i> Logout</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
